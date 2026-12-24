@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="Rahul sent you a Christmas wish. Open your gift.">
+<meta property="og:title" content="Rahul sent you a Christmas wish 🎄">
+<meta property="og:description" content="Tap to open your Christmas gift from Rahul.">
+<meta property="og:type" content="website">
+<title>Rahul sent you a Christmas wish 🎄</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:#fff8e7;overflow-x:hidden;
+    background:
+      radial-gradient(circle at 50% -10%,rgba(255,213,109,.28),transparent 34rem),
+      radial-gradient(circle at 12% 88%,rgba(190,30,45,.35),transparent 28rem),
+      radial-gradient(circle at 88% 78%,rgba(22,132,82,.38),transparent 30rem),
+      linear-gradient(160deg,#04120f 0%,#071b16 48%,#160b12 100%);
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .glow{position:fixed;inset:auto -20vw -35vh;height:55vh;background:radial-gradient(ellipse at center,rgba(255,255,255,.18),transparent 65%);filter:blur(8px);pointer-events:none}
+  main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:28px 18px 34px;text-align:center}
+  .scene{width:min(680px,100%)}
+  .eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#ffd56d;margin:0 0 14px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.35rem,9vw,5.4rem);line-height:.98;margin:0;text-wrap:balance;text-shadow:0 8px 35px rgba(0,0,0,.45)}
+  h1 .name{color:#ffd56d;font-style:italic}
+  .sub{margin:18px auto 0;max-width:34rem;color:rgba(255,248,231,.82);font-size:clamp(1rem,3.8vw,1.16rem);line-height:1.55}
+  .gift-wrap{margin:34px auto 8px;width:230px;height:230px;display:grid;place-items:center;position:relative}
+  .halo{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,213,109,.34),rgba(255,213,109,0) 68%);animation:pulse 2.2s ease-in-out infinite}
+  button.gift{position:relative;width:176px;height:176px;border:0;background:transparent;cursor:pointer;padding:0;filter:drop-shadow(0 24px 24px rgba(0,0,0,.38));animation:bob 2.4s ease-in-out infinite}
+  button.gift:focus-visible{outline:3px solid #ffd56d;outline-offset:8px;border-radius:24px}
+  .box{position:absolute;left:18px;right:18px;bottom:8px;height:112px;border-radius:12px;background:linear-gradient(145deg,#d92332,#8f1020);overflow:hidden}
+  .box:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 43%,#ffd56d 43%,#fff0ae 50%,#ffd56d 57%,transparent 57%)}
+  .box:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.22),transparent 34%)}
+  .lid{position:absolute;left:4px;right:4px;bottom:112px;height:42px;border-radius:12px;background:linear-gradient(145deg,#f04452,#a51224);z-index:2;transform-origin:12% 100%;transition:transform .75s cubic-bezier(.2,1.45,.35,1),opacity .45s;overflow:hidden}
+  .lid:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 44%,#ffd56d 44%,#fff0ae 50%,#ffd56d 56%,transparent 56%)}
+  .bow{position:absolute;left:50%;bottom:146px;width:92px;height:52px;transform:translateX(-50%);z-index:3;transition:transform .75s cubic-bezier(.2,1.45,.35,1),opacity .4s}
+  .bow:before,.bow:after{content:"";position:absolute;top:8px;width:48px;height:34px;border:10px solid #ffd56d;border-radius:50%}
+  .bow:before{left:0;transform:rotate(24deg)}
+  .bow:after{right:0;transform:rotate(-24deg)}
+  .spark{position:absolute;left:50%;bottom:118px;width:8px;height:8px;border-radius:50%;background:#ffe89a;opacity:0;box-shadow:0 0 18px 7px rgba(255,213,109,.75)}
+  .opened .lid{transform:translate(-72px,-72px) rotate(-38deg);opacity:.96}
+  .opened .bow{transform:translate(-118px,-108px) rotate(-42deg);opacity:0}
+  .opened button.gift{animation:none;cursor:default}
+  .opened .spark{animation:burst 1.05s ease-out forwards}
+  .spark:nth-child(2){--x:-86px;--y:-108px}.spark:nth-child(3){--x:-42px;--y:-146px}.spark:nth-child(4){--x:8px;--y:-158px}.spark:nth-child(5){--x:58px;--y:-132px}.spark:nth-child(6){--x:96px;--y:-84px}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+  @keyframes pulse{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+  @keyframes burst{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.35);opacity:0}}
+  .tap{font-weight:800;color:#ffd56d;letter-spacing:.02em;margin:4px 0 0;animation:fade 1.6s ease-in-out infinite}
+  @keyframes fade{50%{opacity:.48}}
+  .card{max-height:0;opacity:0;overflow:hidden;transform:translateY(24px) scale(.97);transition:max-height .8s ease,opacity .65s ease,transform .65s ease;margin:0 auto}
+  .opened .card{max-height:560px;opacity:1;transform:none;margin-top:22px}
+  .card-inner{background:linear-gradient(160deg,rgba(255,248,231,.97),rgba(255,238,196,.94));color:#17352b;border:1px solid rgba(255,213,109,.75);border-radius:28px;padding:30px 24px 26px;box-shadow:0 28px 70px rgba(0,0,0,.38)}
+  .tree{font-size:2.6rem;line-height:1}
+  .card h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.25rem,8vw,4rem);line-height:1;margin:12px 0 12px;color:#0b4a35}
+  .card p{margin:0 auto;max-width:31rem;line-height:1.65;color:#40534b;font-size:1.04rem}
+  .from{margin-top:20px!important;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.35rem!important;color:#a51224!important}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+  .actions button,.actions a{appearance:none;border:0;border-radius:999px;padding:13px 19px;font:inherit;font-weight:850;cursor:pointer;text-decoration:none;transition:transform .18s ease,filter .18s ease}
+  .actions button:hover,.actions a:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .share{background:#0b6b4a;color:white}
+  .whatsapp{background:#25d366;color:#06351f}
+  .again{background:rgba(11,74,53,.1);color:#0b4a35}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,18px);background:#fff8e7;color:#17352b;padding:11px 16px;border-radius:999px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{position:relative;z-index:2;text-align:center;padding:0 18px 24px;color:rgba(255,248,231,.52);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<main>
+  <section class="scene" id="scene">
+    <p class="eyebrow">A little Christmas surprise</p>
+    <h1><span class="name">Rahul</span> sent you a Christmas wish 🎄</h1>
+    <p class="sub" id="intro">Someone packed a little happiness for you. Tap the gift to open it.</p>
+
+    <div class="gift-wrap">
+      <div class="halo"></div>
+      <button class="gift" id="gift" type="button" aria-label="Open your Christmas gift from Rahul">
+        <span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span>
+        <span class="bow"></span><span class="lid"></span><span class="box"></span>
+      </button>
+    </div>
+    <p class="tap" id="tap">Tap to open your gift</p>
+
+    <article class="card" aria-live="polite">
+      <div class="card-inner">
+        <div class="tree" aria-hidden="true">🎄</div>
+        <h2>Merry Christmas!</h2>
+        <p id="wish">May your days be bright, your heart be light, and your Christmas be filled with love, laughter, good food, and the people who make life beautiful.</p>
+        <p class="from">With love, from Rahul</p>
+        <div class="actions">
+          <button class="share" id="share" type="button">Share this wish</button>
+          <a class="whatsapp" id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="again" id="again" type="button">Close gift</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>From Rahul · Merry Christmas</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const scene=document.getElementById('scene');
+const gift=document.getElementById('gift');
+const tap=document.getElementById('tap');
+const toast=document.getElementById('toast');
+const params=new URLSearchParams(location.search);
+const to=(params.get('to')||'').trim().slice(0,40);
+if(to){
+  document.getElementById('intro').textContent=`${to}, someone packed a little happiness for you. Tap the gift to open it.`;
+  document.getElementById('wish').textContent=`${to}, may your days be bright, your heart be light, and your Christmas be filled with love, laughter, good food, and the people who make life beautiful.`;
+}
+const shareUrl=location.href.split('#')[0];
+const shareText=`Rahul sent you a Christmas wish 🎄 Open it here.\n${shareUrl}`;
+document.getElementById('whatsapp').href='https://wa.me/?text='+encodeURIComponent(shareText);
+
+function showToast(message){
+  toast.textContent=message;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),2400);
+}
+gift.addEventListener('click',()=>{
+  if(scene.classList.contains('opened'))return;
+  scene.classList.add('opened');
+  tap.textContent='Your gift is open ✨';
+  if(navigator.vibrate)navigator.vibrate([35,45,35]);
+  setTimeout(()=>document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'nearest'}),420);
+});
+document.getElementById('again').addEventListener('click',()=>{
+  scene.classList.remove('opened');
+  tap.textContent='Tap to open your gift';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('share').addEventListener('click',async()=>{
+  try{
+    if(navigator.share){
+      await navigator.share({title:'Rahul sent you a Christmas wish 🎄',text:'Rahul sent you a Christmas wish 🎄 Open it here.',url:shareUrl});
+    }else{
+      await navigator.clipboard.writeText(shareText);
+      showToast('Wish link copied 🎄');
+    }
+  }catch(error){
+    if(error&&error.name!=='AbortError')showToast('Copy the link from your browser to share it');
+  }
+});
+
+// Gentle snowfall, kept light for phones.
+const canvas=document.getElementById('snow');
+const ctx=canvas.getContext('2d');
+let flakes=[];
+function resize(){
+  const ratio=Math.min(devicePixelRatio||1,2);
+  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  const count=Math.min(150,Math.max(70,Math.floor(innerWidth/9)));
+  flakes=Array.from({length:count},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:.8+Math.random()*2.7,s:.35+Math.random()*1.15,
+    drift:-.35+Math.random()*.7,phase:Math.random()*Math.PI*2
+  }));
+}
+function draw(time){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  ctx.fillStyle='rgba(255,255,255,.88)';
+  for(const f of flakes){
+    f.y+=f.s;f.x+=f.drift+Math.sin(time/900+f.phase)*.18;
+    if(f.y>innerHeight+6){f.y=-6;f.x=Math.random()*innerWidth}
+    if(f.x<-6)f.x=innerWidth+6;
+    if(f.x>innerWidth+6)f.x=-6;
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+resize();addEventListener('resize',resize);requestAnimationFrame(draw);
+</script>
+</body>
+</html>
