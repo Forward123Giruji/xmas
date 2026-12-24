@@ -3,184 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071b16">
-<meta name="description" content="Rahul sent you a Christmas wish. Open your gift.">
+<meta name="theme-color" content="#04101f">
+<meta name="description" content="Rahul sent you a Christmas wish. Open it here.">
 <meta property="og:title" content="Rahul sent you a Christmas wish 🎄">
-<meta property="og:description" content="Tap to open your Christmas gift from Rahul.">
+<meta property="og:description" content="Tap to open your Christmas wish from Rahul.">
 <meta property="og:type" content="website">
 <title>Rahul sent you a Christmas wish 🎄</title>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%}
-  body{
-    font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    color:#fff8e7;overflow-x:hidden;
-    background:
-      radial-gradient(circle at 50% -10%,rgba(255,213,109,.28),transparent 34rem),
-      radial-gradient(circle at 12% 88%,rgba(190,30,45,.35),transparent 28rem),
-      radial-gradient(circle at 88% 78%,rgba(22,132,82,.38),transparent 30rem),
-      linear-gradient(160deg,#04120f 0%,#071b16 48%,#160b12 100%);
-  }
-  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-  .glow{position:fixed;inset:auto -20vw -35vh;height:55vh;background:radial-gradient(ellipse at center,rgba(255,255,255,.18),transparent 65%);filter:blur(8px);pointer-events:none}
-  main{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:28px 18px 34px;text-align:center}
-  .scene{width:min(680px,100%)}
-  .eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:#ffd56d;margin:0 0 14px}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.35rem,9vw,5.4rem);line-height:.98;margin:0;text-wrap:balance;text-shadow:0 8px 35px rgba(0,0,0,.45)}
-  h1 .name{color:#ffd56d;font-style:italic}
-  .sub{margin:18px auto 0;max-width:34rem;color:rgba(255,248,231,.82);font-size:clamp(1rem,3.8vw,1.16rem);line-height:1.55}
-  .gift-wrap{margin:34px auto 8px;width:230px;height:230px;display:grid;place-items:center;position:relative}
-  .halo{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,213,109,.34),rgba(255,213,109,0) 68%);animation:pulse 2.2s ease-in-out infinite}
-  button.gift{position:relative;width:176px;height:176px;border:0;background:transparent;cursor:pointer;padding:0;filter:drop-shadow(0 24px 24px rgba(0,0,0,.38));animation:bob 2.4s ease-in-out infinite}
-  button.gift:focus-visible{outline:3px solid #ffd56d;outline-offset:8px;border-radius:24px}
-  .box{position:absolute;left:18px;right:18px;bottom:8px;height:112px;border-radius:12px;background:linear-gradient(145deg,#d92332,#8f1020);overflow:hidden}
-  .box:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 43%,#ffd56d 43%,#fff0ae 50%,#ffd56d 57%,transparent 57%)}
-  .box:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.22),transparent 34%)}
-  .lid{position:absolute;left:4px;right:4px;bottom:112px;height:42px;border-radius:12px;background:linear-gradient(145deg,#f04452,#a51224);z-index:2;transform-origin:12% 100%;transition:transform .75s cubic-bezier(.2,1.45,.35,1),opacity .45s;overflow:hidden}
-  .lid:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 44%,#ffd56d 44%,#fff0ae 50%,#ffd56d 56%,transparent 56%)}
-  .bow{position:absolute;left:50%;bottom:146px;width:92px;height:52px;transform:translateX(-50%);z-index:3;transition:transform .75s cubic-bezier(.2,1.45,.35,1),opacity .4s}
-  .bow:before,.bow:after{content:"";position:absolute;top:8px;width:48px;height:34px;border:10px solid #ffd56d;border-radius:50%}
-  .bow:before{left:0;transform:rotate(24deg)}
-  .bow:after{right:0;transform:rotate(-24deg)}
-  .spark{position:absolute;left:50%;bottom:118px;width:8px;height:8px;border-radius:50%;background:#ffe89a;opacity:0;box-shadow:0 0 18px 7px rgba(255,213,109,.75)}
-  .opened .lid{transform:translate(-72px,-72px) rotate(-38deg);opacity:.96}
-  .opened .bow{transform:translate(-118px,-108px) rotate(-42deg);opacity:0}
-  .opened button.gift{animation:none;cursor:default}
-  .opened .spark{animation:burst 1.05s ease-out forwards}
-  .spark:nth-child(2){--x:-86px;--y:-108px}.spark:nth-child(3){--x:-42px;--y:-146px}.spark:nth-child(4){--x:8px;--y:-158px}.spark:nth-child(5){--x:58px;--y:-132px}.spark:nth-child(6){--x:96px;--y:-84px}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-  @keyframes pulse{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.08);opacity:1}}
-  @keyframes burst{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.35);opacity:0}}
-  .tap{font-weight:800;color:#ffd56d;letter-spacing:.02em;margin:4px 0 0;animation:fade 1.6s ease-in-out infinite}
-  @keyframes fade{50%{opacity:.48}}
-  .card{max-height:0;opacity:0;overflow:hidden;transform:translateY(24px) scale(.97);transition:max-height .8s ease,opacity .65s ease,transform .65s ease;margin:0 auto}
-  .opened .card{max-height:560px;opacity:1;transform:none;margin-top:22px}
-  .card-inner{background:linear-gradient(160deg,rgba(255,248,231,.97),rgba(255,238,196,.94));color:#17352b;border:1px solid rgba(255,213,109,.75);border-radius:28px;padding:30px 24px 26px;box-shadow:0 28px 70px rgba(0,0,0,.38)}
-  .tree{font-size:2.6rem;line-height:1}
-  .card h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.25rem,8vw,4rem);line-height:1;margin:12px 0 12px;color:#0b4a35}
-  .card p{margin:0 auto;max-width:31rem;line-height:1.65;color:#40534b;font-size:1.04rem}
-  .from{margin-top:20px!important;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.35rem!important;color:#a51224!important}
-  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
-  .actions button,.actions a{appearance:none;border:0;border-radius:999px;padding:13px 19px;font:inherit;font-weight:850;cursor:pointer;text-decoration:none;transition:transform .18s ease,filter .18s ease}
-  .actions button:hover,.actions a:hover{transform:translateY(-2px);filter:brightness(1.05)}
-  .share{background:#0b6b4a;color:white}
-  .whatsapp{background:#25d366;color:#06351f}
-  .again{background:rgba(11,74,53,.1);color:#0b4a35}
-  .toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,18px);background:#fff8e7;color:#17352b;padding:11px 16px;border-radius:999px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  footer{position:relative;z-index:2;text-align:center;padding:0 18px 24px;color:rgba(255,248,231,.52);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff8e7;background:linear-gradient(#04101f,#0a2340 55%,#10243a)}
+button,input,select{font:inherit}
+.scene{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 72% 12%,rgba(255,240,190,.18),transparent 18rem),linear-gradient(#030b18 0%,#08203c 52%,#12304d 72%,#2a1c16 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.starfield i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.75;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.18;transform:scale(.65)}}
+.moon{position:absolute;top:7%;right:8%;width:64px;height:64px;border-radius:50%;background:#fff3c4;box-shadow:0 0 42px 14px rgba(255,238,170,.35)}
+.big-star{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:clamp(72px,17vw,132px);line-height:1;color:#ffd56d;text-shadow:0 0 18px #ffcf5c,0 0 55px rgba(255,190,55,.85);animation:starGlow 2.2s ease-in-out infinite;z-index:2}
+@keyframes starGlow{50%{transform:translateX(-50%) scale(1.07);text-shadow:0 0 24px #ffe08a,0 0 78px rgba(255,190,55,1)}}
+.hills{position:absolute;left:-10%;right:-10%;bottom:17%;height:34%;background:#0b2c47;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.88}
+.hills:after{content:"";position:absolute;inset:22% -8% -20%;background:#0e3a50;border-radius:50% 50% 0 0}
+.ground{position:absolute;left:0;right:0;bottom:0;height:21%;background:linear-gradient(#4b2d1d,#24150f);z-index:3}
+.ground:before{content:"";position:absolute;top:-14px;left:0;right:0;height:28px;background:radial-gradient(ellipse at 12% 100%,#27563d 0 24px,transparent 25px),radial-gradient(ellipse at 42% 100%,#1d4b34 0 30px,transparent 31px),radial-gradient(ellipse at 78% 100%,#27563d 0 26px,transparent 27px)}
+.palm{position:absolute;bottom:15%;z-index:4;font-size:clamp(150px,34vw,270px);line-height:.75;filter:brightness(0) saturate(0);opacity:.72;transform-origin:bottom center}
+.palm.left{left:-54px;transform:rotate(5deg)}
+.palm.right{right:-62px;transform:scaleX(-1) rotate(5deg)}
+.hanging{position:absolute;top:0;z-index:4;text-align:center;color:#ff3347;font-size:58px;line-height:1;text-shadow:0 0 20px #ff2438,0 0 44px rgba(255,36,56,.75);animation:swing 3s ease-in-out infinite;transform-origin:top center}
+.hanging:before{content:"";display:block;width:2px;height:15vh;margin:auto;background:rgba(255,255,255,.45)}
+.hanging.a{left:12%}.hanging.b{right:14%;animation-delay:-1.4s}
+@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.house{position:absolute;right:3%;bottom:15.5%;width:min(34vw,210px);z-index:4;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.fence{position:absolute;left:0;right:0;bottom:18.5%;height:46px;z-index:4;opacity:.8;background:repeating-linear-gradient(90deg,#1b120d 0 10px,transparent 10px 42px);border-top:7px solid #1b120d;border-bottom:7px solid #1b120d}
+.headline{position:absolute;z-index:8;top:22%;left:16px;right:16px;text-align:center;opacity:0;transform:translateY(18px);transition:.9s ease;pointer-events:none}
+.final .headline{opacity:1;transform:none}
+.headline h1{margin:0;font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-weight:500;font-size:clamp(3.4rem,14vw,7rem);line-height:.95;color:#ffd56d;text-shadow:0 0 18px rgba(255,190,55,.65),0 5px 24px rgba(0,0,0,.5)}
+.headline p{margin:8px 0 0;font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-size:clamp(1.8rem,7vw,3.2rem)}
+.headline strong{color:#ffd56d;font-weight:500}
+.brand{position:absolute;z-index:10;top:18px;left:20px;font-weight:900;letter-spacing:.14em;font-size:1.05rem}
+.brand span{color:#ffd56d}
+.mute{position:absolute;z-index:12;top:14px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(3,11,24,.55);color:white;font-size:1.2rem;cursor:pointer;display:none}
+.started .mute{display:block}
+.carolers{position:absolute;z-index:7;left:50%;bottom:7.5%;width:min(94vw,620px);transform:translateX(105vw);transition:transform 11s cubic-bezier(.25,.7,.3,1)}
+.started .carolers{transform:translateX(-50%)}
+.carolers svg{display:block;width:100%;height:auto;overflow:visible}
+.person{animation:bob .72s ease-in-out infinite;transform-origin:center bottom}
+.person:nth-child(2n){animation-delay:-.36s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.intro{position:absolute;z-index:20;inset:0;display:grid;place-items:center;padding:20px;background:rgba(2,8,18,.38);transition:opacity .55s ease,visibility .55s}
+.started .intro{opacity:0;visibility:hidden}
+.card{width:min(430px,100%);text-align:center;background:rgba(5,18,36,.94);border:1px solid rgba(255,213,109,.55);border-radius:26px;padding:34px 26px 28px;box-shadow:0 28px 80px rgba(0,0,0,.55)}
+.card .logo{font-size:1.7rem;font-weight:900;letter-spacing:.14em}.card .logo span{color:#ffd56d}
+.card h2{font-family:Georgia,serif;font-size:clamp(2rem,8vw,3rem);line-height:1.05;margin:22px 0 12px}
+.card p{color:rgba(255,248,231,.78);margin:0 0 24px}
+.gold{border:0;border-radius:999px;padding:16px 26px;background:linear-gradient(135deg,#ffe9a8,#ffc94d);color:#2b1a05;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(255,190,55,.28);transition:transform .18s}
+.gold:hover{transform:translateY(-2px)}
+.intro .gold{width:100%;font-size:1.08rem}
+.skip{position:absolute;z-index:12;left:50%;bottom:28px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.3);background:rgba(3,11,24,.62);color:white;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;display:none}
+.started:not(.final) .skip{display:block}
+.bottom{position:absolute;z-index:12;left:16px;right:16px;bottom:20px;text-align:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:.8s ease .15s}
+.final .bottom{opacity:1;transform:none;pointer-events:auto}
+.bottom .gold{font-size:1.05rem;padding:16px 34px}
+.credit{margin-top:12px;color:rgba(255,248,231,.62);font-size:.82rem;text-shadow:0 2px 8px #000}
+.modal{position:fixed;z-index:30;inset:0;display:none;place-items:center;padding:18px;background:rgba(2,8,18,.68)}
+.modal.open{display:grid}
+.modal-card{position:relative;width:min(440px,100%);background:#07182e;border:1px solid rgba(255,213,109,.5);border-radius:26px;padding:30px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal-card h2{margin:0 34px 24px 0;font-family:Georgia,serif;font-size:2rem}
+.close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:white;font-size:1.15rem;cursor:pointer}
+label{display:block;font-weight:800;margin:18px 0 8px}
+input,select{width:100%;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:#0b2442;color:white;padding:14px 15px;outline:none}
+input:focus,select:focus{border-color:#ffd56d;box-shadow:0 0 0 3px rgba(255,213,109,.18)}
+.song-credit{color:rgba(255,248,231,.68);font-size:.9rem;margin:10px 0 22px}
+.modal .gold{width:100%}
+.helper{text-align:center;color:rgba(255,248,231,.66);font-size:.9rem;line-height:1.45;margin:16px 0 0}
+.result{display:none;margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;word-break:break-all;line-height:1.45}
+.result.show{display:block}
+.result button{margin-top:12px;width:100%;border:0;border-radius:999px;padding:12px;background:#25d366;color:#06351f;font-weight:900;cursor:pointer}
+.toast{position:fixed;z-index:40;left:50%;bottom:24px;transform:translate(-50%,16px);background:#fff8e7;color:#17352b;border-radius:999px;padding:11px 17px;font-weight:850;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.house{width:38vw;right:-3%}.headline{top:20%}.carolers{bottom:10%}.hanging{font-size:44px}.hanging.a{left:7%}.hanging.b{right:7%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
-<main>
-  <section class="scene" id="scene">
-    <p class="eyebrow">A little Christmas surprise</p>
-    <h1><span class="name">Rahul</span> sent you a Christmas wish 🎄</h1>
-    <p class="sub" id="intro">Someone packed a little happiness for you. Tap the gift to open it.</p>
+<main class="scene" id="scene">
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="big-star" aria-hidden="true">★</div>
+  <div class="hills" aria-hidden="true"></div>
+  <div class="palm left" aria-hidden="true">🌴</div>
+  <div class="palm right" aria-hidden="true">🌴</div>
+  <div class="hanging a" aria-hidden="true">★</div>
+  <div class="hanging b" aria-hidden="true">★</div>
 
-    <div class="gift-wrap">
-      <div class="halo"></div>
-      <button class="gift" id="gift" type="button" aria-label="Open your Christmas gift from Rahul">
-        <span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span>
-        <span class="bow"></span><span class="lid"></span><span class="box"></span>
-      </button>
+  <svg class="house" viewBox="0 0 220 180" aria-hidden="true">
+    <path d="M25 82 L110 25 L195 82 L182 82 L110 38 L38 82Z" fill="#7a3520"/>
+    <rect x="45" y="80" width="130" height="88" rx="5" fill="#a86635"/>
+    <rect x="62" y="98" width="30" height="34" rx="3" fill="#ffe28a"/><rect x="128" y="98" width="30" height="34" rx="3" fill="#ffe28a"/>
+    <path d="M77 98v34M62 115h30M143 98v34M128 115h30" stroke="#7a4a24" stroke-width="4"/>
+    <rect x="98" y="116" width="25" height="52" rx="4" fill="#5b321d"/><circle cx="117" cy="143" r="3" fill="#ffd56d"/>
+    <circle cx="110" cy="94" r="13" fill="none" stroke="#1e7a4c" stroke-width="7"/><circle cx="110" cy="82" r="4" fill="#e63946"/>
+    <path d="M35 82 Q110 112 185 82" fill="none" stroke="#2b1a05" stroke-width="2"/>
+    <g><circle cx="55" cy="91" r="5" fill="#ff4757"/><circle cx="82" cy="98" r="5" fill="#ffd56d"/><circle cx="110" cy="100" r="5" fill="#2ed573"/><circle cx="138" cy="98" r="5" fill="#54a0ff"/><circle cx="165" cy="91" r="5" fill="#ff6b81"/></g>
+    <path d="M5 168 L35 140 L65 168Z" fill="#6b4423"/><rect x="18" y="158" width="34" height="14" fill="#8a5a2b"/><circle cx="35" cy="154" r="7" fill="#ffe0bd"/>
+  </svg>
+  <div class="fence" aria-hidden="true"></div>
+  <div class="ground" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="brand">RAHUL<span>★</span></div>
+  <button class="mute" id="mute" type="button" aria-label="Mute music">🔊</button>
+
+  <header class="headline">
+    <h1>Merry Christmas</h1>
+    <p>from <strong id="senderHeadline">Rahul</strong></p>
+  </header>
+
+  <div class="carolers" aria-hidden="true">
+    <svg viewBox="0 0 620 230">
+      <!-- drummer child -->
+      <g class="person"><circle cx="70" cy="72" r="27" fill="#8d5524"/><path d="M42 62 Q70 12 104 52 L48 70Z" fill="#d92332"/><circle cx="104" cy="52" r="10" fill="white"/><rect x="38" y="62" width="66" height="14" rx="7" fill="white"/><path d="M38 190 L48 104 Q70 90 94 104 L104 190Z" fill="#f4a261"/><ellipse cx="72" cy="150" rx="34" ry="17" fill="#fff3d6" stroke="#b5651d" stroke-width="6"/><path d="M42 122 L62 143M104 118 L84 143" stroke="#8d5524" stroke-width="9" stroke-linecap="round"/></g>
+      <!-- star carrier -->
+      <g class="person"><circle cx="190" cy="58" r="30" fill="#6b4423"/><path d="M158 50 Q190 2 228 42 L164 58Z" fill="#d92332"/><circle cx="228" cy="42" r="10" fill="white"/><rect x="156" y="48" width="70" height="15" rx="7" fill="white"/><path d="M150 205 L162 94 Q190 78 220 94 L232 205Z" fill="#168452"/><path d="M216 112 L258 58" stroke="#6b4423" stroke-width="11" stroke-linecap="round"/><path d="M258 8 L268 38 L300 40 L275 58 L284 89 L258 71 L232 89 L241 58 L216 40 L248 38Z" fill="#ffd56d"/></g>
+      <!-- Santa -->
+      <g class="person"><circle cx="320" cy="62" r="34" fill="#f1c27d"/><path d="M284 54 Q320 -4 366 44 L292 64Z" fill="#d92332"/><circle cx="366" cy="44" r="12" fill="white"/><rect x="280" y="52" width="82" height="17" rx="8" fill="white"/><path d="M292 82 Q320 142 350 82 Q338 72 320 76 Q302 72 292 82Z" fill="white"/><path d="M272 214 L286 104 Q320 88 356 104 L370 214Z" fill="#c9182b"/><rect x="312" y="102" width="17" height="112" fill="white"/><rect x="282" y="158" width="78" height="17" fill="#20130c"/><rect x="310" y="157" width="23" height="19" fill="none" stroke="#ffd56d" stroke-width="5"/><path d="M356 116 L398 82" stroke="#c9182b" stroke-width="18" stroke-linecap="round"/><circle cx="406" cy="76" r="17" fill="#ffd56d"/><path d="M398 91h17" stroke="#8a5a00" stroke-width="5" stroke-linecap="round"/></g>
+      <!-- singer -->
+      <g class="person"><circle cx="452" cy="68" r="28" fill="#8d5524"/><path d="M420 60 Q452 12 488 52 L426 68Z" fill="#d92332"/><circle cx="488" cy="52" r="10" fill="white"/><rect x="418" y="58" width="68" height="14" rx="7" fill="white"/><path d="M416 202 L428 102 Q452 88 478 102 L490 202Z" fill="#e76f9a"/><path d="M430 116 L392 76M476 116 L514 74" stroke="#8d5524" stroke-width="10" stroke-linecap="round"/><ellipse cx="452" cy="84" rx="7" ry="10" fill="#5b2118"/></g>
+      <!-- singer child -->
+      <g class="person"><circle cx="552" cy="82" r="25" fill="#6b4423"/><path d="M524 74 Q552 30 584 66 L530 80Z" fill="#d92332"/><circle cx="584" cy="66" r="9" fill="white"/><rect x="522" y="72" width="60" height="13" rx="6" fill="white"/><path d="M520 202 L530 112 Q552 100 576 112 L586 202Z" fill="#ffb703"/><path d="M532 124 L500 88M574 124 L606 86" stroke="#6b4423" stroke-width="9" stroke-linecap="round"/><ellipse cx="552" cy="97" rx="6" ry="9" fill="#5b2118"/></g>
+    </svg>
+  </div>
+
+  <section class="intro" aria-label="Open Christmas wish">
+    <div class="card">
+      <div class="logo">RAHUL<span>★</span></div>
+      <h2>A Christmas wish for you</h2>
+      <p>🔊 Turn your sound on</p>
+      <button class="gold" id="open" type="button">Open the wish</button>
     </div>
-    <p class="tap" id="tap">Tap to open your gift</p>
-
-    <article class="card" aria-live="polite">
-      <div class="card-inner">
-        <div class="tree" aria-hidden="true">🎄</div>
-        <h2>Merry Christmas!</h2>
-        <p id="wish">May your days be bright, your heart be light, and your Christmas be filled with love, laughter, good food, and the people who make life beautiful.</p>
-        <p class="from">With love, from Rahul</p>
-        <div class="actions">
-          <button class="share" id="share" type="button">Share this wish</button>
-          <a class="whatsapp" id="whatsapp" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <button class="again" id="again" type="button">Close gift</button>
-        </div>
-      </div>
-    </article>
   </section>
+
+  <button class="skip" id="skip" type="button">Skip</button>
+  <div class="bottom">
+    <button class="gold" id="make" type="button">Make your own wish</button>
+    <div class="credit" id="credit">♪ “Jingle Bells” · Christmas carol</div>
+  </div>
 </main>
-<footer>From Rahul · Merry Christmas</footer>
+
+<section class="modal" id="modal" aria-hidden="true" aria-label="Make your own wish">
+  <div class="modal-card">
+    <button class="close" id="close" type="button" aria-label="Close">✕</button>
+    <h2>Make your own wish</h2>
+    <label for="name">Your name (sender)</label>
+    <input id="name" type="text" maxlength="40" placeholder="e.g. Rahul" autocomplete="name">
+    <label for="song">Choose a carol</label>
+    <select id="song">
+      <option value="jingle">Jingle Bells</option>
+      <option value="wewish">We Wish You a Merry Christmas</option>
+      <option value="silent">Silent Night</option>
+      <option value="joy">Joy to the World</option>
+    </select>
+    <p class="song-credit" id="modalCredit">♪ “Jingle Bells” · Christmas carol</p>
+    <button class="gold" id="create" type="button">Create my wish link</button>
+    <div class="result" id="result">
+      <div id="resultText"></div>
+      <button id="shareResult" type="button">Share on WhatsApp</button>
+    </div>
+    <p class="helper">Your name appears in the wish. Share the link with anyone 🎄</p>
+  </div>
+</section>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 const scene=document.getElementById('scene');
-const gift=document.getElementById('gift');
-const tap=document.getElementById('tap');
-const toast=document.getElementById('toast');
 const params=new URLSearchParams(location.search);
-const to=(params.get('to')||'').trim().slice(0,40);
-if(to){
-  document.getElementById('intro').textContent=`${to}, someone packed a little happiness for you. Tap the gift to open it.`;
-  document.getElementById('wish').textContent=`${to}, may your days be bright, your heart be light, and your Christmas be filled with love, laughter, good food, and the people who make life beautiful.`;
-}
-const shareUrl=location.href.split('#')[0];
-const shareText=`Rahul sent you a Christmas wish 🎄 Open it here.\n${shareUrl}`;
-document.getElementById('whatsapp').href='https://wa.me/?text='+encodeURIComponent(shareText);
+const cleanName=value=>(value||'').trim().replace(/\s+/g,' ').slice(0,40);
+const sender=cleanName(params.get('from'))||'Rahul';
+const songNames={jingle:'Jingle Bells',wewish:'We Wish You a Merry Christmas',silent:'Silent Night',joy:'Joy to the World'};
+let currentSong=songNames[params.get('song')]?params.get('song'):'jingle';
+document.title=`${sender} sent you a Christmas wish 🎄`;
+document.getElementById('senderHeadline').textContent=sender;
+document.getElementById('credit').textContent=`♪ “${songNames[currentSong]}” · Christmas carol`;
+document.getElementById('song').value=currentSong;
+document.getElementById('modalCredit').textContent=`♪ “${songNames[currentSong]}” · Christmas carol`;
 
-function showToast(message){
-  toast.textContent=message;
-  toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'),2400);
+const starfield=document.getElementById('starfield');
+for(let i=0;i<90;i++){
+  const s=document.createElement('i');
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*58+'%';
+  s.style.animationDelay=(-Math.random()*2.4)+'s';s.style.opacity=.3+Math.random()*.7;
+  starfield.appendChild(s);
 }
-gift.addEventListener('click',()=>{
-  if(scene.classList.contains('opened'))return;
-  scene.classList.add('opened');
-  tap.textContent='Your gift is open ✨';
-  if(navigator.vibrate)navigator.vibrate([35,45,35]);
-  setTimeout(()=>document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'nearest'}),420);
-});
-document.getElementById('again').addEventListener('click',()=>{
-  scene.classList.remove('opened');
-  tap.textContent='Tap to open your gift';
-  window.scrollTo({top:0,behavior:'smooth'});
-});
-document.getElementById('share').addEventListener('click',async()=>{
-  try{
-    if(navigator.share){
-      await navigator.share({title:'Rahul sent you a Christmas wish 🎄',text:'Rahul sent you a Christmas wish 🎄 Open it here.',url:shareUrl});
-    }else{
-      await navigator.clipboard.writeText(shareText);
-      showToast('Wish link copied 🎄');
-    }
-  }catch(error){
-    if(error&&error.name!=='AbortError')showToast('Copy the link from your browser to share it');
-  }
-});
 
-// Gentle snowfall, kept light for phones.
-const canvas=document.getElementById('snow');
-const ctx=canvas.getContext('2d');
-let flakes=[];
+// Lightweight snowfall.
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[];
 function resize(){
   const ratio=Math.min(devicePixelRatio||1,2);
-  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  const count=Math.min(150,Math.max(70,Math.floor(innerWidth/9)));
-  flakes=Array.from({length:count},()=>({
-    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    r:.8+Math.random()*2.7,s:.35+Math.random()*1.15,
-    drift:-.35+Math.random()*.7,phase:Math.random()*Math.PI*2
-  }));
+  canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+  flakes=Array.from({length:Math.min(150,Math.max(75,innerWidth/9))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.6,s:.35+Math.random()*1.1,d:-.3+Math.random()*.6,p:Math.random()*6.28}));
 }
-function draw(time){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  ctx.fillStyle='rgba(255,255,255,.88)';
-  for(const f of flakes){
-    f.y+=f.s;f.x+=f.drift+Math.sin(time/900+f.phase)*.18;
-    if(f.y>innerHeight+6){f.y=-6;f.x=Math.random()*innerWidth}
-    if(f.x<-6)f.x=innerWidth+6;
-    if(f.x>innerWidth+6)f.x=-6;
-    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
-  }
-  requestAnimationFrame(draw);
+function snow(time){
+  ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,255,255,.9)';
+  for(const f of flakes){f.y+=f.s;f.x+=f.d+Math.sin(time/900+f.p)*.16;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}if(f.x<-5)f.x=innerWidth+5;if(f.x>innerWidth+5)f.x=-5;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()}
+  requestAnimationFrame(snow);
 }
-resize();addEventListener('resize',resize);requestAnimationFrame(draw);
+resize();addEventListener('resize',resize);requestAnimationFrame(snow);
+
+// Original WebAudio renditions of public-domain carol melodies; no audio file needed.
+let audioCtx=null,master=null,muted=false,playing=false,timer=null;
+const melodies={
+  jingle:[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784],
+  wewish:[392,523,523,587,523,494,440,440,587,587,659,587,523,494,392,392,659,659,698,659,587,523,440,392,392,440,494,523],
+  silent:[392,440,392,330,392,440,392,330,587,587,494,523,523,392,440,392,330,440,392,330],
+  joy:[523,494,440,392,349,330,294,262,392,440,440,494,494,523,523]
+};
+function note(freq,start,duration){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='triangle';osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.16,start+.03);
+  gain.gain.exponentialRampToValueAtTime(.001,start+duration);
+  osc.connect(gain).connect(master);osc.start(start);osc.stop(start+duration+.05);
+}
+function playCarol(){
+  if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=muted?0:.9;master.connect(audioCtx.destination)}
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  if(playing)return;playing=true;
+  const seq=melodies[currentSong],step=currentSong==='silent'?.52:.36;
+  const start=audioCtx.currentTime+.08;
+  seq.forEach((freq,i)=>note(freq,start+i*step,step*.92));
+  timer=setTimeout(()=>{playing=false;if(scene.classList.contains('started'))playCarol()},seq.length*step*1000+900);
+}
+let finishTimer=null;
+function finish(){clearTimeout(finishTimer);scene.classList.add('final')}
+document.getElementById('open').addEventListener('click',()=>{
+  scene.classList.add('started');playCarol();
+  if(navigator.vibrate)navigator.vibrate(35);
+  finishTimer=setTimeout(finish,10500);
+});
+document.getElementById('skip').addEventListener('click',finish);
+const mute=document.getElementById('mute');
+mute.addEventListener('click',()=>{
+  muted=!muted;mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-label',muted?'Unmute music':'Mute music');
+  if(master)master.gain.value=muted?0:.9;
+});
+
+const modal=document.getElementById('modal'),nameInput=document.getElementById('name'),songSelect=document.getElementById('song');
+const result=document.getElementById('result'),resultText=document.getElementById('resultText'),toast=document.getElementById('toast');
+let createdLink='',createdName='Rahul';
+function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)}
+document.getElementById('make').addEventListener('click',()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');setTimeout(()=>nameInput.focus(),80)});
+function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+document.getElementById('close').addEventListener('click',closeModal);
+modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});
+songSelect.addEventListener('change',()=>{document.getElementById('modalCredit').textContent=`♪ “${songNames[songSelect.value]}” · Christmas carol`});
+document.getElementById('create').addEventListener('click',async()=>{
+  createdName=cleanName(nameInput.value)||'Rahul';
+  const url=new URL(location.href);url.search='';url.hash='';
+  url.searchParams.set('from',createdName);url.searchParams.set('song',songSelect.value);
+  createdLink=url.toString();
+  resultText.textContent=`${createdName} sent you a Christmas wish 🎄 Open it here. ${createdLink}`;
+  result.classList.add('show');
+  try{await navigator.clipboard.writeText(`${createdName} sent you a Christmas wish 🎄 Open it here.\n${createdLink}`);showToast('Your wish link is copied 🎄')}catch(e){showToast('Your wish link is ready 🎄')}
+});
+document.getElementById('shareResult').addEventListener('click',()=>{
+  if(!createdLink)return;
+  const text=`${createdName} sent you a Christmas wish 🎄 Open it here.\n${createdLink}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+});
 </script>
 </body>
 </html>
