@@ -8,11 +8,15 @@
 <meta property="og:title" content="Rahul sent you a Christmas wish 🎄">
 <meta property="og:description" content="Tap to open your Christmas wish from Rahul.">
 <meta property="og:type" content="website">
-<title>Rahul sent you a Christmas wish 🎄</title>
+<title>Rahul sent you a Christmas gift 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
-body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff8e7;background:linear-gradient(#04101f,#0a2340 55%,#10243a)}
+body{font-family:Poppins,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff8e7;background:linear-gradient(#04101f,#0a2340 55%,#10243a)}
 button,input,select{font:inherit}
 .scene{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 72% 12%,rgba(255,240,190,.18),transparent 18rem),linear-gradient(#030b18 0%,#08203c 52%,#12304d 72%,#2a1c16 100%)}
 #snow{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
@@ -36,8 +40,8 @@ button,input,select{font:inherit}
 .fence{position:absolute;left:0;right:0;bottom:18.5%;height:46px;z-index:4;opacity:.8;background:repeating-linear-gradient(90deg,#1b120d 0 10px,transparent 10px 42px);border-top:7px solid #1b120d;border-bottom:7px solid #1b120d}
 .headline{position:absolute;z-index:8;top:22%;left:16px;right:16px;text-align:center;opacity:0;transform:translateY(18px);transition:.9s ease;pointer-events:none}
 .final .headline{opacity:1;transform:none}
-.headline h1{margin:0;font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-weight:500;font-size:clamp(3.4rem,14vw,7rem);line-height:.95;color:#ffd56d;text-shadow:0 0 18px rgba(255,190,55,.65),0 5px 24px rgba(0,0,0,.5)}
-.headline p{margin:8px 0 0;font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-size:clamp(1.8rem,7vw,3.2rem)}
+.headline h1{margin:0;font-family:"Great Vibes","Brush Script MT",Georgia,serif;font-weight:400;font-size:clamp(3.8rem,15vw,7.5rem);line-height:.95;color:#ffd56d;text-shadow:0 0 18px rgba(255,190,55,.65),0 5px 24px rgba(0,0,0,.5)}
+.headline p{margin:8px 0 0;font-family:"Great Vibes","Brush Script MT",Georgia,serif;font-size:clamp(2rem,8vw,3.4rem)}
 .headline strong{color:#ffd56d;font-weight:500}
 .brand{position:absolute;z-index:10;top:18px;left:20px;font-weight:900;letter-spacing:.14em;font-size:1.05rem}
 .brand span{color:#ffd56d}
@@ -80,6 +84,20 @@ input:focus,select:focus{border-color:#ffd56d;box-shadow:0 0 0 3px rgba(255,213,
 .result button{margin-top:12px;width:100%;border:0;border-radius:999px;padding:12px;background:#25d366;color:#06351f;font-weight:900;cursor:pointer}
 .toast{position:fixed;z-index:40;left:50%;bottom:24px;transform:translate(-50%,16px);background:#fff8e7;color:#17352b;border-radius:999px;padding:11px 17px;font-weight:850;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.gift-emoji{font-size:5.2rem;line-height:1.15;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4));animation:bob 2s ease-in-out infinite}
+.caption{position:absolute;z-index:11;left:18px;right:18px;bottom:19%;text-align:center;font-family:"Great Vibes",Georgia,serif;font-size:clamp(1.9rem,7vw,3rem);color:#fff3c4;text-shadow:0 3px 16px #000;opacity:0;transition:opacity .5s}
+.started:not(.final) .caption{opacity:1}
+.player{position:absolute;z-index:13;left:50%;bottom:18px;transform:translate(-50%,18px);width:min(560px,calc(100% - 28px));display:flex;align-items:center;gap:10px;background:rgba(3,11,24,.72);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 12px;opacity:0;pointer-events:none;transition:.45s;backdrop-filter:blur(8px)}
+.started:not(.final) .player{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.player button{border:0;border-radius:999px;background:rgba(255,255,255,.12);color:white;min-width:42px;height:42px;padding:0 13px;font-weight:800;cursor:pointer}
+.player .play{background:linear-gradient(135deg,#ffe9a8,#ffc94d);color:#2b1a05}
+.progress{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd56d,#ff8a5c);border-radius:99px}
+.skip{display:none!important}
+.result-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.result-actions button{margin-top:0!important}
+.result-actions .copy{background:#ffd56d;color:#2b1a05}
+.result-actions .preview{background:rgba(255,255,255,.14);color:white}
 @media(max-width:560px){.house{width:38vw;right:-3%}.headline{top:20%}.carolers{bottom:10%}.hanging{font-size:44px}.hanging.a{left:7%}.hanging.b{right:7%}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -136,13 +154,20 @@ input:focus,select:focus{border-color:#ffd56d;box-shadow:0 0 0 3px rgba(255,213,
   <section class="intro" aria-label="Open Christmas wish">
     <div class="card">
       <div class="logo">RAHUL<span>★</span></div>
-      <h2>A Christmas wish for you</h2>
+      <div class="gift-emoji" aria-hidden="true">🎁</div>
+      <h2><span id="introSender">Rahul</span> sent you a Christmas gift 🎄</h2>
       <p>🔊 Turn your sound on</p>
       <button class="gold" id="open" type="button">Open the wish</button>
     </div>
   </section>
 
-  <button class="skip" id="skip" type="button">Skip</button>
+  <div class="caption" id="caption">Merry Christmas to you…</div>
+  <div class="player" aria-label="Wish player">
+    <button class="play" id="playPause" type="button" aria-label="Pause">⏸</button>
+    <button id="restart" type="button" aria-label="Restart">↺</button>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <button id="skip" type="button">Skip</button>
+  </div>
   <div class="bottom">
     <button class="gold" id="make" type="button">Make your own wish</button>
     <div class="credit" id="credit">♪ “Jingle Bells” · Christmas carol</div>
@@ -154,7 +179,7 @@ input:focus,select:focus{border-color:#ffd56d;box-shadow:0 0 0 3px rgba(255,213,
     <button class="close" id="close" type="button" aria-label="Close">✕</button>
     <h2>Make your own wish</h2>
     <label for="name">Your name (sender)</label>
-    <input id="name" type="text" maxlength="40" placeholder="e.g. Rahul" autocomplete="name">
+    <input id="name" type="text" maxlength="24" placeholder="e.g. Rahul" autocomplete="name">
     <label for="song">Choose a carol</label>
     <select id="song">
       <option value="jingle">Jingle Bells</option>
@@ -166,7 +191,11 @@ input:focus,select:focus{border-color:#ffd56d;box-shadow:0 0 0 3px rgba(255,213,
     <button class="gold" id="create" type="button">Create my wish link</button>
     <div class="result" id="result">
       <div id="resultText"></div>
-      <button id="shareResult" type="button">Share on WhatsApp</button>
+      <div class="result-actions">
+        <button class="copy" id="copyResult" type="button">Copy</button>
+        <button id="shareResult" type="button">WhatsApp</button>
+        <button class="preview" id="previewResult" type="button">Preview</button>
+      </div>
     </div>
     <p class="helper">Your name appears in the wish. Share the link with anyone 🎄</p>
   </div>
@@ -176,12 +205,22 @@ input:focus,select:focus{border-color:#ffd56d;box-shadow:0 0 0 3px rgba(255,213,
 <script>
 const scene=document.getElementById('scene');
 const params=new URLSearchParams(location.search);
-const cleanName=value=>(value||'').trim().replace(/\s+/g,' ').slice(0,40);
-const sender=cleanName(params.get('from'))||'Rahul';
+const cleanName=value=>(value||'').trim().replace(/\s+/g,' ').slice(0,24);
 const songNames={jingle:'Jingle Bells',wewish:'We Wish You a Merry Christmas',silent:'Silent Night',joy:'Joy to the World'};
-let currentSong=songNames[params.get('song')]?params.get('song'):'jingle';
-document.title=`${sender} sent you a Christmas wish 🎄`;
+const songCodes={j:'jingle',w:'wewish',s:'silent',y:'joy'};
+let hashSender='',hashSong='';
+try{
+  const token=new URLSearchParams(location.hash.replace(/^#/,'')).get('w');
+  if(token){
+    const decoded=decodeURIComponent(escape(atob(token.replace(/-/g,'+').replace(/_/g,'/'))));
+    const [name,code]=decoded.split('|');hashSender=name||'';hashSong=songCodes[code]||'';
+  }
+}catch(e){}
+const sender=cleanName(hashSender||params.get('from'))||'Rahul';
+let currentSong=hashSong||(songNames[params.get('song')]?params.get('song'):'jingle');
+document.title=`${sender} sent you a Christmas gift 🎄`;
 document.getElementById('senderHeadline').textContent=sender;
+document.getElementById('introSender').textContent=sender;
 document.getElementById('credit').textContent=`♪ “${songNames[currentSong]}” · Christmas carol`;
 document.getElementById('song').value=currentSong;
 document.getElementById('modalCredit').textContent=`♪ “${songNames[currentSong]}” · Christmas carol`;
@@ -232,14 +271,47 @@ function playCarol(){
   seq.forEach((freq,i)=>note(freq,start+i*step,step*.92));
   timer=setTimeout(()=>{playing=false;if(scene.classList.contains('started'))playCarol()},seq.length*step*1000+900);
 }
-let finishTimer=null;
-function finish(){clearTimeout(finishTimer);scene.classList.add('final')}
+let finishTimer=null,progressTimer=null,startedAt=0,paused=false,elapsedBeforePause=0;
+const captions=['Merry Christmas to you…','May your home be filled with light…','Love, laughter and good food…','And a beautiful year ahead…'];
+const captionEl=document.getElementById('caption'),progressBar=document.getElementById('progressBar'),playPause=document.getElementById('playPause');
+const DURATION=10500;
+function tickProgress(){
+  const elapsed=elapsedBeforePause+(paused?0:Date.now()-startedAt);
+  progressBar.style.width=Math.min(100,elapsed/DURATION*100)+'%';
+  captionEl.textContent=captions[Math.min(captions.length-1,Math.floor(elapsed/(DURATION/captions.length)))];
+}
+function finish(){clearTimeout(finishTimer);clearInterval(progressTimer);progressBar.style.width='100%';scene.classList.add('final')}
+function startShow(){
+  scene.classList.add('started');scene.classList.remove('final');
+  paused=false;elapsedBeforePause=0;startedAt=Date.now();playPause.textContent='⏸';playPause.setAttribute('aria-label','Pause');
+  playCarol();tickProgress();
+  clearInterval(progressTimer);progressTimer=setInterval(tickProgress,120);
+  clearTimeout(finishTimer);finishTimer=setTimeout(finish,DURATION);
+}
 document.getElementById('open').addEventListener('click',()=>{
-  scene.classList.add('started');playCarol();
+  startShow();
   if(navigator.vibrate)navigator.vibrate(35);
-  finishTimer=setTimeout(finish,10500);
 });
 document.getElementById('skip').addEventListener('click',finish);
+playPause.addEventListener('click',async()=>{
+  if(!audioCtx)return;
+  if(paused){
+    paused=false;startedAt=Date.now();await audioCtx.resume();
+    playPause.textContent='⏸';playPause.setAttribute('aria-label','Pause');
+    clearTimeout(finishTimer);finishTimer=setTimeout(finish,Math.max(0,DURATION-elapsedBeforePause));
+  }else{
+    paused=true;elapsedBeforePause+=Date.now()-startedAt;await audioCtx.suspend();
+    playPause.textContent='▶';playPause.setAttribute('aria-label','Play');
+    clearTimeout(finishTimer);
+  }
+  tickProgress();
+});
+document.getElementById('restart').addEventListener('click',()=>{
+  const carolers=document.querySelector('.carolers');
+  scene.classList.remove('started','final');
+  void carolers.offsetWidth;
+  setTimeout(startShow,60);
+});
 const mute=document.getElementById('mute');
 mute.addEventListener('click',()=>{
   muted=!muted;mute.textContent=muted?'🔇':'🔊';mute.setAttribute('aria-label',muted?'Unmute music':'Mute music');
@@ -257,18 +329,25 @@ modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});
 songSelect.addEventListener('change',()=>{document.getElementById('modalCredit').textContent=`♪ “${songNames[songSelect.value]}” · Christmas carol`});
 document.getElementById('create').addEventListener('click',async()=>{
   createdName=cleanName(nameInput.value)||'Rahul';
-  const url=new URL(location.href);url.search='';url.hash='';
-  url.searchParams.set('from',createdName);url.searchParams.set('song',songSelect.value);
+  const code={jingle:'j',wewish:'w',silent:'s',joy:'y'}[songSelect.value];
+  const token=btoa(unescape(encodeURIComponent(`${createdName}|${code}`))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const url=new URL(location.href);url.search='';url.hash=`w=${token}`;
   createdLink=url.toString();
-  resultText.textContent=`${createdName} sent you a Christmas wish 🎄 Open it here. ${createdLink}`;
+  resultText.textContent=`${createdName} sent you a Christmas gift 🎄 Open it here. ${createdLink}`;
   result.classList.add('show');
-  try{await navigator.clipboard.writeText(`${createdName} sent you a Christmas wish 🎄 Open it here.\n${createdLink}`);showToast('Your wish link is copied 🎄')}catch(e){showToast('Your wish link is ready 🎄')}
+  try{await navigator.clipboard.writeText(`${createdName} sent you a Christmas gift 🎄 Open it here.\n${createdLink}`);showToast('Your wish link is copied 🎄')}catch(e){showToast('Your wish link is ready 🎄')}
 });
 document.getElementById('shareResult').addEventListener('click',()=>{
   if(!createdLink)return;
-  const text=`${createdName} sent you a Christmas wish 🎄 Open it here.\n${createdLink}`;
+  const text=`${createdName} sent you a Christmas gift 🎄 Open it here.\n${createdLink}`;
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
 });
+
+document.getElementById('copyResult').addEventListener('click',async()=>{
+  if(!createdLink)return;
+  try{await navigator.clipboard.writeText(`${createdName} sent you a Christmas gift 🎄 Open it here.\n${createdLink}`);showToast('Link copied 🎄')}catch(e){showToast('Copy the link shown above')}
+});
+document.getElementById('previewResult').addEventListener('click',()=>{if(createdLink)window.open(createdLink,'_blank','noopener')});
 </script>
 </body>
 </html>
